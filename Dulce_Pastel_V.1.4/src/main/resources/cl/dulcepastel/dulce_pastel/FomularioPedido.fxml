@@ -12,7 +12,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="819.0" prefWidth="594.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dulcepastel.dulce_pastel.controller.FormularioController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="878.0" prefWidth="594.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dulcepastel.dulce_pastel.controller.FormularioController">
    <children>
       <Label layoutX="17.0" layoutY="14.0" text="Dulce Pastel - Registro de pedidos de productos" underline="true">
          <font>
@@ -74,7 +74,7 @@
                   <Font name="Arial" size="12.0" />
                </font>
             </Label>
-            <ComboBox fx:id="cmbTipo" prefWidth="150.0" GridPane.columnIndex="1" />
+            <ComboBox fx:id="cmbTipo" onAction="#onCambiarTipo" prefWidth="150.0" GridPane.columnIndex="1" />
             <Label text="Codigo" GridPane.rowIndex="1">
                <font>
                   <Font name="Arial" size="12.0" />
@@ -184,5 +184,6 @@
          </font>
       </Label>
       <Button fx:id="btnGuardarPedido" layoutX="142.0" layoutY="765.0" mnemonicParsing="false" onAction="#onGuardarButtonClick" text="Guardar pedido" />
+      <Button fx:id="btnVolver" layoutX="528.0" layoutY="765.0" mnemonicParsing="false" onAction="#onVolverButtonClick" text="Volver" />
    </children>
 </AnchorPane>

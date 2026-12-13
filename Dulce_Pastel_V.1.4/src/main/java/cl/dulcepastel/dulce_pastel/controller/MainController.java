@@ -31,7 +31,7 @@ public class MainController {
     @FXML private TableColumn<Producto, String> colEstado;
     @FXML private TableColumn<Producto, String> colTotal;
 
-    private ObservableList<Producto> listaPedidos = FXCollections.observableArrayList();
+
 
 
     @FXML
@@ -50,7 +50,7 @@ public class MainController {
         colTotal.setCellValueFactory(d -> new SimpleStringProperty(
                 "$" + d.getValue().calcularPrecioTotal()));
 
-        tblPedidos.setItems(listaPedidos);
+        tblPedidos.setItems(Navegacion.listaPedidos);
     }
 
 
@@ -65,6 +65,8 @@ public class MainController {
             mostrarAlerta(Alert.AlertType.WARNING, "Acción no permitida", "No se puede editar un pedido entregado.");
             return;
         }
+
+        Navegacion.pedidoAEditar = seleccionado;
 
         Navegacion.cambiarVista(actionEvent, "FormularioPedido.fxml", "Editar Pedido");
     }
@@ -92,7 +94,7 @@ public class MainController {
 
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
-            listaPedidos.remove(seleccionado);
+            Navegacion.listaPedidos.remove(seleccionado);
             onBuscarButtonClick(actionEvent);
         }
     }
@@ -140,11 +142,11 @@ public class MainController {
         String texto = txtBuscar.getText().toLowerCase().trim();
 
         if (texto.isEmpty()) {
-            tblPedidos.setItems(listaPedidos);
+            tblPedidos.setItems(Navegacion.listaPedidos);
             return;
         }
         ObservableList<Producto> filtrados = FXCollections.observableArrayList();
-        for (Producto p : listaPedidos) {
+        for (Producto p : Navegacion.listaPedidos) {
             String codigo = String.valueOf(p.getCodigo());
             String rut = p.getCliente().getRut().toLowerCase();
             String nombre = p.getCliente().getNombreCompleto().toLowerCase();
